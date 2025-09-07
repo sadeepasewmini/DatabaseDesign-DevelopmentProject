@@ -1,0 +1,150 @@
+-- Database creation and selection
+CREATE DATABASE videorentalstore;
+USE videorentalstore;
+
+-- Table creation
+CREATE TABLE movies (
+    movieID INT PRIMARY KEY,
+    title VARCHAR(100),
+    genre VARCHAR(50),
+    format VARCHAR(10)
+);
+
+CREATE TABLE members (
+    memberID INT PRIMARY KEY,
+    name VARCHAR(100),
+    phonenumber VARCHAR(15),
+    membershiptype VARCHAR(10),
+    favoritegenre VARCHAR(50),
+    creditcardinfo VARCHAR(20) NULL
+);
+
+CREATE TABLE dependents (
+    dependentID INT PRIMARY KEY,
+    memberID INT,
+    name VARCHAR(100),
+    FOREIGN KEY (memberID) REFERENCES members(memberID)
+);
+
+CREATE TABLE rentals (
+    rentalID INT PRIMARY KEY,
+    memberID INT,
+    movieID INT,
+    dependentID INT,
+    rentaldate DATE,
+    returndate DATE,
+    FOREIGN KEY (memberID) REFERENCES members(memberID),
+    FOREIGN KEY (movieID) REFERENCES movies(movieID),
+    FOREIGN KEY (dependentID) REFERENCES dependents(dependentID)
+);
+
+-- Data insertion
+INSERT INTO movies (movieID, title, genre, format) VALUES
+(1, 'Action Movie 1', 'Action', 'DVD'),
+(2, 'Comedy Movie 1', 'Comedy', 'VHS'),
+(3, 'Adventure Movie 1', 'Adventure', 'VCD'),
+(4, 'Action Movie 2', 'Action', 'DVD'),
+(5, 'Comedy Movie 2', 'Comedy', 'VHS'),
+(6, 'Adventure Movie 2', 'Adventure', 'VCD'),
+(7, 'Action Movie 3', 'Action', 'DVD'),
+(8, 'Comedy Movie 3', 'Comedy', 'DVD'),
+(9, 'Adventure Movie 3', 'Adventure', 'VCD'),
+(10, 'Action Movie 4', 'Action', 'DVD'),
+(11, 'Comedy Movie 4', 'Comedy', 'VHS'),
+(12, 'Adventure Movie 4', 'Adventure', 'VCD'),
+(13, 'Action Movie 5', 'Action', 'DVD'),
+(14, 'Comedy Movie 5', 'Comedy', 'VHS'),
+(15, 'Adventure Movie 5', 'Adventure', 'VCD');
+
+INSERT INTO members (memberID, name, phonenumber, membershiptype, favoritegenre, creditcardinfo) VALUES
+(1, 'Dilanika', '1234567890', 'Golden', 'Action', '1111-2222-3333-4444'),
+(2, 'Prthiba', '1234567891', 'Bronze', 'Comedy', NULL),
+(3, 'Malsha', '1234567892', 'Golden', 'Adventure', '5555-6666-7777-8888'),
+(4, 'Thathsara', '1234567893', 'Bronze', 'Action', NULL),
+(5, 'Hasini', '1234567894', 'Golden', 'Comedy', '9999-0000-1111-2222'),
+(6, 'Gaythrini', '1234567895', 'Bronze', 'Adventure', NULL),
+(7, 'Lakshika', '1234567896', 'Golden', 'Action', '3333-4444-5555-6666'),
+(8, 'Ranjana', '1234567897', 'Bronze', 'Comedy', NULL),
+(9, 'Chalani', '1234567898', 'Golden', 'Adventure', '7777-8888-9999-0000'),
+(10, 'Hiran', '1234567899', 'Bronze', 'Action', NULL),
+(11, 'Vimukthi', '2234567890', 'Golden', 'Comedy', '1212-2323-3434-4545'),
+(12, 'Harshana', '2234567891', 'Bronze', 'Adventure', NULL),
+(13, 'Ruchiranga', '2234567892', 'Golden', 'Action', '5656-6767-7878-8989'),
+(14, 'Kaushalya', '2234567893', 'Bronze', 'Comedy', NULL),
+(15, 'Dilani', '2234567894', 'Golden', 'Adventure', '221-3232-4343-5454');
+
+INSERT INTO dependents (dependentID, memberID, name) VALUES
+(1, 1, 'nethmi'),
+(2, 2, 'thilin'),
+(3, 3, 'dilini'),
+(4, 4, 'kumari'),
+(5, 5, 'kamala'),
+(6, 6, 'ammdi'),
+(7, 7, 'akila'),
+(8, 8, 'sajini'),
+(9, 9, 'kanchana'),
+(10, 10, 'poornjith'),
+(11, 11, 'pathum'),
+(12, 12, 'chamodi'),
+(13, 13, 'disna'),
+(14, 14, 'sonali'),
+(15, 15, 'monali');
+
+INSERT INTO rentals (rentalID, memberID, movieID, dependentID, rentaldate, returndate) VALUES
+(1, 2, 2, 2, '2024-01-08', '2024-01-13'),
+(2, 4, 9, 4, '2024-01-09', '2024-01-14'),
+(3, 1, 11, 1, '2024-01-11', '2024-01-16'),
+(4, 1, 12, 1, '2024-01-12', '2024-01-17'),
+(5, 1, 13, 1, '2024-01-13', '2024-01-18'),
+(6, 1, 14, 1, '2024-01-14', '2024-01-19'),
+(7, 15, 15, 4, '2024-01-15', '2024-01-20'),
+(8, 6, 3, 6, '2024-01-07', '2024-01-12'),
+(9, 7, 7, 7, '2024-01-10', '2024-01-15'),
+(10, 8, 9, 8, '2024-01-09', '2024-01-14'),
+(11, 9, 10, 9, '2024-01-09', '2024-01-14'),
+(12, 9, 11, 9, '2024-01-10', '2024-01-15'),
+(13, 9, 12, 9, '2024-01-11', '2024-01-16'),
+(14, 10, 13, 10, '2024-01-10', '2024-01-15'),
+(15, 10, 14, 10, '2024-01-11', '2024-01-16'),
+(16, 10, 15, 10, '2024-01-12', '2024-01-17'),
+(17, 10, 5, 10, '2024-01-13', '2024-01-18'),
+(18, 11, 6, 11, '2024-01-11', '2024-01-16'),
+(19, 11, 3, 11, '2024-01-12', '2024-01-17'),
+(20, 11, 4, 11, '2024-01-13', '2024-01-18'),
+(21, 11, 5, 11, '2024-01-14', '2024-01-19'),
+(22, 12, 7, 12, '2024-01-13', '2024-01-18'),
+(23, 13, 8, 13, '2024-01-13', '2024-01-18'),
+(24, 13, 9, 13, '2024-01-14', '2024-01-19');
+
+-- Queries from Task 05
+-- List all movies
+SELECT * FROM movies;
+
+-- List all movies rented by a specific customer (e.g., memberID = 1)
+SELECT m.*
+FROM rentals r
+JOIN movies m ON r.movieID = m.movieID
+WHERE r.memberID = 1;
+
+-- List of all golden members along with their credit card information
+SELECT name, phonenumber, creditcardinfo
+FROM members
+WHERE membershiptype = 'Golden';
+
+-- Total number of rentals for each movie
+SELECT m.title, COUNT(r.rentalID) AS total_rentals
+FROM rentals r
+JOIN movies m ON r.movieID = m.movieID
+GROUP BY m.title;
+
+-- List of customers who have reached their rental limit
+WITH rental_count AS (
+    SELECT memberID, COUNT(rentalID) AS total_rentals
+    FROM rentals
+    GROUP BY memberID
+)
+SELECT m.name, m.phonenumber, m.membershiptype, rc.total_rentals
+FROM rental_count rc
+JOIN members m ON rc.memberID = m.memberID
+WHERE (m.membershiptype = 'Bronze' AND rc.total_rentals >= 1)
+OR (m.membershiptype = 'Golden' AND rc.total_rentals >= 4);
